@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&display=swap');
+#cbp{--p:0%;--glass:linear-gradient(135deg,#ffffff38,#ffffff0d 45%,#ffffff1f),#14141673;--edge:inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4,inset 0 0 0 1px #ffffff26,0 12px 40px #0008;--spring:cubic-bezier(.32,1.4,.5,1);position:fixed;top:56px;left:8px;z-index:31000;width:min(310px,calc(100vw - 16px));color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans Thai',sans-serif}
+#cbp[hidden],#cbp.mini .cbp-full,#cbp:not(.mini) .cbp-mini{display:none}
+.cbp-full,.cbp-mini{background:var(--glass);box-shadow:var(--edge);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);animation:cbp-in .45s var(--spring)}
+@keyframes cbp-in{from{opacity:0;transform:scale(.85)}}
+.cbp-full{border-radius:38px;padding:8px 18px 18px;max-height:calc(100dvh - 70px);overflow:hidden auto}
+#cbp button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:36px;height:36px;border-radius:99px;position:relative;transition:transform .35s var(--spring),background .2s}
+#cbp button:active{transform:scale(.86);background:#fff3}
+#cbp button:focus-visible{outline:2px solid #fff}
+#cbp button svg{width:18px;height:18px}
+#cbp header{display:flex;align-items:center;gap:6px;cursor:move;touch-action:none;margin-bottom:8px}
+.cbp-grab{flex:1;height:5px;margin-left:84px;border-radius:9px;background:#fff6;max-width:48px}
+.cbp-grab+button{margin-left:auto}
+#cbp header button{background:#ffffff1f;min-width:32px;height:32px}
+#cbp header svg{width:12px;height:12px}
+.cbp-stage{position:relative;height:200px;border-radius:26px;overflow:hidden;background:linear-gradient(#000 15%,#333 50%,#bbb);box-shadow:0 10px 30px #0007;transform:scale(.92);transition:transform .6s var(--spring)}
+.playing .cbp-stage{transform:scale(1)}
+.cbp-bg{position:absolute;inset:0;width:100%;height:100%}
+.cbp-fly{position:absolute;width:54px;height:54px;right:22%;top:26px;color:#fff;filter:drop-shadow(0 0 10px #fff)}
+.playing .cbp-fly{animation:cbp-float 3s ease-in-out infinite}
+@keyframes cbp-float{50%{transform:translate(-14px,10px) rotate(-10deg)}}
+.cbp-title{margin-top:14px;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cbp input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:7px;border-radius:9px;margin:12px 0 0;background:linear-gradient(90deg,#fff var(--p),#fff4 var(--p))}
+#cbp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff}
+#cbp input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+#cbp input.cbp-vol{background:#fff4;width:70%;margin:10px auto}
+.cbp-time,.cbp-ctl{display:flex;justify-content:space-between;align-items:center}
+.cbp-time{font-size:11px;color:#ddd;margin-top:6px}
+#cbp .cbp-ctl button{width:44px;height:44px;opacity:.55}
+#cbp .cbp-ctl .on,#cbp .cbp-ctl [data-a=prev],#cbp .cbp-ctl [data-a=next]{opacity:1}
+#cbp .cbp-ctl [data-a=prev] svg,#cbp .cbp-ctl [data-a=next] svg{width:26px;height:26px}
+#cbp .cbp-ctl .cbp-play{opacity:1;width:62px;height:62px;background:#ffffff26;box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #fff5}
+#cbp .cbp-play svg{width:28px;height:28px}
+#cbp .cbp-ctl .one::after{content:'1';position:absolute;font-size:9px}
+#cbp .i-pause,#cbp.playing .i-play{display:none}#cbp.playing .i-pause{display:block}
+.cbp-list{list-style:none;margin:0 0 10px;padding:4px 12px;height:116px;overflow-y:auto;border-radius:20px;background:#0004}
+.cbp-list li{display:flex;align-items:center;color:#ccc;font-size:14px}
+.cbp-list li.on{color:#fff;font-weight:700}
+#cbp .cbp-list li button:first-child{display:block;line-height:36px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cbp footer{display:flex;gap:8px}
+#cbp footer button{flex:1;background:#ffffff1f;font-size:13px}
+.cbp-mini{display:flex;align-items:center;gap:2px;border-radius:99px;padding:6px 8px}
+#cbp .cbp-mini [data-a=max]{background:linear-gradient(#000,#888)}
+#cbp .cbp-name{flex:1;min-width:0;padding:0 8px;line-height:36px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:move;touch-action:none}
+@media (prefers-reduced-motion:reduce){#cbp *{animation:none!important;transition:none!important}}
+
+.cbp-full,.cbp-mini{position:relative}
+.cbp-drape{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px #000c)}
+#cbp .cbp-drape g{stroke:#e4e4e4}
+.cbp-mini .cbp-drape{top:-9px}
+.cbp-logo{margin-right:auto;font:900 28px 'Big Shoulders Stencil Display',sans-serif;letter-spacing:4px;background:linear-gradient(170deg,#fff 30%,#777 50%,#fff 66%,#aaa);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cbp header button{z-index:3}
+.cbp-stage .s1,.cbp-stage .s2{position:absolute;width:24px;left:12%;top:62px;filter:drop-shadow(0 0 6px #fff)}
+.cbp-stage .s2{left:78%;top:140px;width:15px}
+#cbp .cbp-ctl .cbp-play{color:#000;background:linear-gradient(165deg,#fff 15%,#999 45%,#fff 62%,#aaa)}
+
+.cbp-stage{background:radial-gradient(circle,#555,#111 55%,#000)}
+.cbp-art{position:absolute;inset:0;width:100%;height:100%}
+.cbp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cbp-img[hidden],#cbp button[hidden]{display:none}
+.cbp-img:not([hidden])~svg{display:none}
+#cbp .cbp-stage button{position:absolute;right:8px;bottom:8px;min-width:0;height:30px;padding:0 12px;font-size:12px;background:#000a;z-index:3}
+#cbp .cbp-stage button[data-a=nocover]{right:auto;left:8px}
+
+.cbp-stage{height:auto;aspect-ratio:4/3;background:#000}
+
+.cbp-mini{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 12px;align-items:center;border-radius:30px;padding:16px 14px 14px}
+#cbp .cbp-mini [data-a=max]{width:100px;height:100px;border-radius:20px;overflow:hidden;background:#000}
+.cbp-mini .cbp-img{position:static;width:100%;height:100%;object-fit:cover}
+.cbp-side{min-width:0}
+#cbp .cbp-side .cbp-name{padding:0;line-height:24px;font-size:15px}
+.cbp-clock{font-size:11px;color:#ddd}
+.cbp-btns{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+#cbp .cbp-btns button{width:40px;height:40px;background:#ffffff1f}
+#cbp .cbp-btns .cbp-play{width:50px;height:50px;color:#000;background:linear-gradient(165deg,#fff 15%,#999 45%,#fff 62%,#aaa)}
+.cbp-prog{grid-column:1/-1;height:6px;border-radius:6px;background:#fff4;overflow:hidden}
+.cbp-prog i{display:block;height:100%;width:var(--p);background:#fff}
+.cbp-mini .cbp-drape{top:-6px}
